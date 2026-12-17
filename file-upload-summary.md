@@ -1,6 +1,6 @@
 # MDTP Pensions – File Upload Summary
 
-How each MDTP pensions service uses file upload, and what data is uploaded. It covers 20 repositories. 18 are based on their `service.md`. `pension-scheme-accounting-for-tax` and `ras-stubs` have no `service.md`, so they are based on their code.
+How each MDTP pensions service uses file upload, and what data is uploaded. It covers 19 repositories. 18 are based on their `service.md`. `pension-scheme-accounting-for-tax` has no `service.md`, so it is based on its code.
 
 - Pension Scheme Return:
   - [pension-scheme-return/service.md](https://github.com/arturopala/pension-scheme-return/blob/add-service-docs/service.md)
@@ -16,7 +16,6 @@ How each MDTP pensions service uses file upload, and what data is uploaded. It c
 - Relief at Source:
   - [ras-frontend/service.md](https://github.com/arturopala/ras-frontend/blob/add-service-docs/service.md)
   - [ras-api/service.md](https://github.com/arturopala/ras-api/blob/add-service-docs/service.md)
-  - [ras-stubs](https://github.com/hmrc/ras-stubs) (code)
 - No file upload:
   - [manage-pensions-frontend/service.md](https://github.com/arturopala/manage-pensions-frontend/blob/add-service-docs/service.md)
   - [pension-administrator/service.md](https://github.com/arturopala/pension-administrator/blob/add-service-docs/service.md)
@@ -42,7 +41,6 @@ How each MDTP pensions service uses file upload, and what data is uploaded. It c
 | [`pension-scheme-event-reporting`](https://github.com/arturopala/pension-scheme-event-reporting/blob/add-service-docs/service.md) | Backend | No, supporting only | Receives the Upscan callback and keeps the parsing outcome. Gets the parsed events as draft answers |
 | [`ras-frontend`](https://github.com/arturopala/ras-frontend/blob/add-service-docs/service.md) | Frontend (UI) | Yes, directly | One CSV of scheme members for a bulk residency-status lookup |
 | [`ras-api`](https://github.com/arturopala/ras-api/blob/add-service-docs/service.md) | Backend / API | Yes, it processes the file | Downloads the member CSV, looks up each row and builds the results CSV |
-| [`ras-stubs`](https://github.com/hmrc/ras-stubs) | Test stub | No | Stubs the residency-status lookup that bulk processing calls for each row |
 | [`manage-pensions-frontend`](https://github.com/arturopala/manage-pensions-frontend/blob/add-service-docs/service.md) | Frontend (UI) | No | - |
 | [`pension-administrator`](https://github.com/arturopala/pension-administrator/blob/add-service-docs/service.md) | Backend | No | - |
 | [`pension-administrator-frontend`](https://github.com/arturopala/pension-administrator-frontend/blob/add-service-docs/service.md) | Frontend (UI) | No | - |
@@ -182,7 +180,7 @@ Source: [pension-scheme-return-sipp/service.md](https://github.com/arturopala/pe
 
 **Auditing:** uploads that exceed the size limit are audited as `PensionSchemeReturnFileUpload`. Every return write is audited as `PensionSchemeReturnPost`, with the full payload.
 
-**Warning:** full return payloads, including member NINOs, names and dates of birth that came from uploaded files, are written to INFO logs.
+⚠️ Full return payloads, including member NINOs, names and dates of birth that came from uploaded files, are written to INFO logs.
 
 ---
 
@@ -333,14 +331,6 @@ Source: [ras-api/service.md](https://github.com/arturopala/ras-api/blob/add-serv
 - Nothing is encrypted at the application level.
 
 **Auditing:** every bulk lookup is audited with the NINO, user ID, statuses and reason. File deletions are audited. Audit events contain NINOs, but logs refer to users by organisation ID only.
-
----
-
-## ras-stubs
-
-Source: [ras-stubs](https://github.com/hmrc/ras-stubs) code (`conf/app.routes`). This repository has no `service.md`.
-
-**No file upload.** It is a test stub of the residency-status system of record. It provides `POST /individuals/residency-status/` and an audit endpoint, which `ras-api` calls for each row of a bulk file and for single lookups. It does not stub Upscan.
 
 ---
 
