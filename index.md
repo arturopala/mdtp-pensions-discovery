@@ -2,4 +2,4 @@
 
 | Document | Services covered | Description |
 |---|---|---|
-| [Pension Scheme Return – File Upload Summary](pension-scheme-return.md) | `pension-scheme-return`, `pension-scheme-return-frontend`, `pension-scheme-return-sipp`, `pension-scheme-return-sipp-frontend` | How each service uses the file upload feature and what data is uploaded |
+| [MDTP Pensions – File Upload Summary](file-upload-summary.md) ([Confluence HTML](file-upload-summary.html)) | 20 pensions services: Pension Scheme Return (standard and SIPP), Accounting for Tax, Event Reporting, Relief at Source, plus the 9 services that have no file upload | Which services use file upload (Upscan), what data is uploaded in each journey, how it is validated and stored, and how the journeys compare |

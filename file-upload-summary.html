@@ -1,0 +1,358 @@
+<article>
+  <p>How each MDTP pensions service uses file upload, and what data is uploaded. It covers 20 repositories. 18 are based on their <code>service.md</code>. <code>pension-scheme-accounting-for-tax</code> and <code>ras-stubs</code> have no <code>service.md</code>, so they are based on their code.</p>
+  <ul>
+    <li>Pension Scheme Return:
+      <ul>
+        <li><a href="https://github.com/arturopala/pension-scheme-return/blob/add-service-docs/service.md">pension-scheme-return/service.md</a></li>
+        <li><a href="https://github.com/arturopala/pension-scheme-return-frontend/blob/add-service-docs/service.md">pension-scheme-return-frontend/service.md</a></li>
+        <li><a href="https://github.com/arturopala/pension-scheme-return-sipp/blob/add-service-docs/service.md">pension-scheme-return-sipp/service.md</a></li>
+        <li><a href="https://github.com/arturopala/pension-scheme-return-sipp-frontend/blob/add-service-docs/service.md">pension-scheme-return-sipp-frontend/service.md</a></li>
+      </ul>
+    </li>
+    <li>Accounting for Tax:
+      <ul>
+        <li><a href="https://github.com/arturopala/pension-scheme-accounting-for-tax-frontend/blob/add-service-docs/service.md">pension-scheme-accounting-for-tax-frontend/service.md</a></li>
+        <li><a href="https://github.com/hmrc/pension-scheme-accounting-for-tax">pension-scheme-accounting-for-tax</a> (code)</li>
+      </ul>
+    </li>
+    <li>Event Reporting:
+      <ul>
+        <li><a href="https://github.com/arturopala/pension-scheme-event-reporting-frontend/blob/add-service-docs/service.md">pension-scheme-event-reporting-frontend/service.md</a></li>
+        <li><a href="https://github.com/arturopala/pension-scheme-event-reporting/blob/add-service-docs/service.md">pension-scheme-event-reporting/service.md</a></li>
+      </ul>
+    </li>
+    <li>Relief at Source:
+      <ul>
+        <li><a href="https://github.com/arturopala/ras-frontend/blob/add-service-docs/service.md">ras-frontend/service.md</a></li>
+        <li><a href="https://github.com/arturopala/ras-api/blob/add-service-docs/service.md">ras-api/service.md</a></li>
+        <li><a href="https://github.com/hmrc/ras-stubs">ras-stubs</a> (code)</li>
+      </ul>
+    </li>
+    <li>No file upload:
+      <ul>
+        <li><a href="https://github.com/arturopala/manage-pensions-frontend/blob/add-service-docs/service.md">manage-pensions-frontend/service.md</a></li>
+        <li><a href="https://github.com/arturopala/pension-administrator/blob/add-service-docs/service.md">pension-administrator/service.md</a></li>
+        <li><a href="https://github.com/arturopala/pension-administrator-frontend/blob/add-service-docs/service.md">pension-administrator-frontend/service.md</a></li>
+        <li><a href="https://github.com/arturopala/pension-practitioner/blob/add-service-docs/service.md">pension-practitioner/service.md</a></li>
+        <li><a href="https://github.com/arturopala/pension-practitioner-frontend/blob/add-service-docs/service.md">pension-practitioner-frontend/service.md</a></li>
+        <li><a href="https://github.com/arturopala/pensions-scheme/blob/add-service-docs/service.md">pensions-scheme/service.md</a></li>
+        <li><a href="https://github.com/arturopala/pensions-scheme-frontend/blob/add-service-docs/service.md">pensions-scheme-frontend/service.md</a></li>
+        <li><a href="https://github.com/arturopala/inheritance-tax-on-pensions/blob/add-service-docs/service.md">inheritance-tax-on-pensions/service.md</a></li>
+        <li><a href="https://github.com/arturopala/inheritance-tax-on-pensions-frontend/blob/add-service-docs/service.md">inheritance-tax-on-pensions-frontend/service.md</a></li>
+      </ul>
+    </li>
+  </ul>
+  <h2 id="overview">Overview</h2>
+  <table>
+    <thead><tr><th>Service</th><th>Type</th><th>Uses file upload?</th><th>What is uploaded</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/arturopala/pension-scheme-return-frontend/blob/add-service-docs/service.md"><code>pension-scheme-return-frontend</code></a></td><td>Frontend (UI)</td><td>Yes, directly</td><td>One CSV of scheme members (bulk member upload)</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pension-scheme-return/blob/add-service-docs/service.md"><code>pension-scheme-return</code></a></td><td>Backend</td><td>No, not directly</td><td>Gets the members from the upload inside the compiled return, as structured data</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pension-scheme-return-sipp-frontend/blob/add-service-docs/service.md"><code>pension-scheme-return-sipp-frontend</code></a></td><td>Frontend (UI)</td><td>Yes, directly (main data-entry route)</td><td>One CSV per asset type: member-level asset transactions</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pension-scheme-return-sipp/blob/add-service-docs/service.md"><code>pension-scheme-return-sipp</code></a></td><td>Backend</td><td>No, not directly</td><td>Gets the validated upload results as JSON transaction lists, one asset class at a time</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pension-scheme-accounting-for-tax-frontend/blob/add-service-docs/service.md"><code>pension-scheme-accounting-for-tax-frontend</code></a></td><td>Frontend (UI)</td><td>Yes, directly (optional, per charge)</td><td>One CSV of member-level charges, for charge D (lifetime allowance), E (annual allowance) or G (overseas transfer)</td></tr>
+      <tr><td><a href="https://github.com/hmrc/pension-scheme-accounting-for-tax"><code>pension-scheme-accounting-for-tax</code></a></td><td>Backend</td><td>No, supporting only</td><td>Keeps the upload status and the validation outcome. Gets the parsed charges as journey answers</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pension-scheme-event-reporting-frontend/blob/add-service-docs/service.md"><code>pension-scheme-event-reporting-frontend</code></a></td><td>Frontend (UI)</td><td>Yes, directly (optional, per event)</td><td>One CSV of member-level events, for event 1, 6, 22, 23 or 24</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pension-scheme-event-reporting/blob/add-service-docs/service.md"><code>pension-scheme-event-reporting</code></a></td><td>Backend</td><td>No, supporting only</td><td>Receives the Upscan callback and keeps the parsing outcome. Gets the parsed events as draft answers</td></tr>
+      <tr><td><a href="https://github.com/arturopala/ras-frontend/blob/add-service-docs/service.md"><code>ras-frontend</code></a></td><td>Frontend (UI)</td><td>Yes, directly</td><td>One CSV of scheme members for a bulk residency-status lookup</td></tr>
+      <tr><td><a href="https://github.com/arturopala/ras-api/blob/add-service-docs/service.md"><code>ras-api</code></a></td><td>Backend / API</td><td>Yes, it processes the file</td><td>Downloads the member CSV, looks up each row and builds the results CSV</td></tr>
+      <tr><td><a href="https://github.com/hmrc/ras-stubs"><code>ras-stubs</code></a></td><td>Test stub</td><td>No</td><td>Stubs the residency-status lookup that bulk processing calls for each row</td></tr>
+      <tr><td><a href="https://github.com/arturopala/manage-pensions-frontend/blob/add-service-docs/service.md"><code>manage-pensions-frontend</code></a></td><td>Frontend (UI)</td><td>No</td><td>-</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pension-administrator/blob/add-service-docs/service.md"><code>pension-administrator</code></a></td><td>Backend</td><td>No</td><td>-</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pension-administrator-frontend/blob/add-service-docs/service.md"><code>pension-administrator-frontend</code></a></td><td>Frontend (UI)</td><td>No</td><td>-</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pension-practitioner/blob/add-service-docs/service.md"><code>pension-practitioner</code></a></td><td>Backend</td><td>No</td><td>-</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pension-practitioner-frontend/blob/add-service-docs/service.md"><code>pension-practitioner-frontend</code></a></td><td>Frontend (UI)</td><td>No</td><td>-</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pensions-scheme/blob/add-service-docs/service.md"><code>pensions-scheme</code></a></td><td>Backend</td><td>No</td><td>-</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pensions-scheme-frontend/blob/add-service-docs/service.md"><code>pensions-scheme-frontend</code></a></td><td>Frontend (UI)</td><td>No</td><td>-</td></tr>
+      <tr><td><a href="https://github.com/arturopala/inheritance-tax-on-pensions/blob/add-service-docs/service.md"><code>inheritance-tax-on-pensions</code></a></td><td>Backend</td><td>No</td><td>-</td></tr>
+      <tr><td><a href="https://github.com/arturopala/inheritance-tax-on-pensions-frontend/blob/add-service-docs/service.md"><code>inheritance-tax-on-pensions-frontend</code></a></td><td>Frontend (UI)</td><td>No</td><td>-</td></tr>
+    </tbody>
+  </table>
+  <p>All five upload journeys use the platform's <strong>file upload (virus-scanning) service, Upscan</strong>. The file goes straight from the browser to Upscan, which scans it, calls back and gives a temporary download URL. The service then downloads the scanned file and validates it itself. The callback goes to a different place in each service:</p>
+  <ul>
+    <li>Accounting for Tax: the frontend, which passes the status on to its backend</li>
+    <li>Event Reporting: the backend</li>
+    <li>Relief at Source: <code>ras-api</code>, which also processes the file</li>
+    <li>The two Pension Scheme Return frontends: the frontend</li>
+  </ul>
+  <p>Except for <code>ras-api</code>, no backend ever receives a raw file. The other backends only get the validated data as structured JSON.</p>
+  <hr />
+  <h2 id="pension-scheme-return-frontend">pension-scheme-return-frontend</h2>
+  <p>Source: <a href="https://github.com/arturopala/pension-scheme-return-frontend/blob/add-service-docs/service.md">pension-scheme-return-frontend/service.md</a></p>
+  <p><strong>Purpose of the upload:</strong> a quicker way to fill in the <strong>Members</strong> section of the standard PSR, as an alternative to adding members one by one.</p>
+  <p><strong>What is uploaded</strong></p>
+  <ul>
+    <li>A single CSV file, filled in from a template the service provides for download.</li>
+    <li>One row per scheme member, up to <strong>300 rows</strong>:
+      <ul>
+        <li>first name and last name (required)</li>
+        <li>date of birth (required, <code>dd/mm/yyyy</code>, not in the future, not before 1900)</li>
+        <li>NINO, <strong>or</strong> a reason for not having one (exactly one of the two)</li>
+      </ul>
+    </li>
+  </ul>
+  <p><strong>Flow</strong></p>
+  <ol>
+    <li>The user downloads the CSV template.</li>
+    <li>The user uploads the completed file through the virus-scanning upload service.</li>
+    <li>The frontend downloads the scanned file and checks it line by line.</li>
+    <li>The result is one of:
+      <ul>
+        <li>a success summary</li>
+        <li>an error summary with cell-level references (e.g. <code>C3</code>)</li>
+        <li>a "too many errors / too many rows / missing information" page</li>
+      </ul>
+    </li>
+    <li>The members that pass validation become part of the session answers. From there they are saved to the backend as a draft ("compiled") return.</li>
+  </ol>
+  <p><strong>Validation:</strong> required names and date of birth, date format and range, NINO format, NINOs repeated within the file, NINO-or-reason (exactly one), and the 300-row limit.</p>
+  <p><strong>Cross-cutting</strong></p>
+  <ul>
+    <li>Audit events are raised when a member file is uploaded, downloaded and validated.</li>
+    <li>Upload records are kept in the cache (Mongo) and expire after <strong>10 minutes</strong>.</li>
+    <li>Upload results can be encrypted at rest (<code>mongodb.encryption.enabled</code>, off by default).</li>
+  </ul>
+  <hr />
+  <h2 id="pension-scheme-return-backend">pension-scheme-return (backend)</h2>
+  <p>Source: <a href="https://github.com/arturopala/pension-scheme-return/blob/add-service-docs/service.md">pension-scheme-return/service.md</a></p>
+  <p><strong>No direct file upload.</strong> The backend never sees a file. Members from the CSV upload reach it inside the standard return JSON that the frontend compiles and submits. The backend checks that payload against the ETMP JSON schema (v1.2.0 or v1.1.5), or against the relaxed "optional" schema for pre-populated returns. It is processed the same way whether the members were uploaded or typed in by hand.</p>
+  <hr />
+  <h2 id="pension-scheme-return-sipp-frontend">pension-scheme-return-sipp-frontend</h2>
+  <p>Source: <a href="https://github.com/arturopala/pension-scheme-return-sipp-frontend/blob/add-service-docs/service.md">pension-scheme-return-sipp-frontend/service.md</a></p>
+  <p><strong>Purpose of the upload:</strong> the main way to enter SIPP return data. The member-level asset transactions are supplied as <strong>one CSV file per asset type</strong>.</p>
+  <p><strong>What is uploaded</strong></p>
+  <p>CSV files of member asset transactions, one for each of the six asset types:</p>
+  <ol>
+    <li>Interest in land or property (connected party)</li>
+    <li>Arm's-length land or property</li>
+    <li>Tangible moveable property</li>
+    <li>Outstanding loans</li>
+    <li>Unquoted shares</li>
+    <li>Assets other than land or property acquired from a connected party</li>
+  </ol>
+  <p>Each row is one transaction for one member and holds:</p>
+  <ul>
+    <li>member identity: name, date of birth (also checked against the scheme wind-up date), NINO or a reason for no NINO</li>
+    <li>transaction details for that asset type: dates, money amounts, percentages, yes/no answers, addresses and postcodes, countries, company numbers (CRN or a reason for none), and free text within length limits</li>
+  </ul>
+  <p><strong>File rules</strong></p>
+  <ul>
+    <li>Must be <code>.csv</code>, at least 1 byte, and no bigger than the configured maximum (default <strong>10 MB</strong>).</li>
+    <li>Row 1 is the header and row 2 is a helper row. Data starts at row 3.</li>
+    <li>A template for each asset type can be downloaded (Excel).</li>
+  </ul>
+  <p><strong>Flow</strong></p>
+  <ol>
+    <li>For each asset type the user says whether any were held. A "No" is submitted upstream straight away as an empty declaration.</li>
+    <li>On "Yes", the user uploads the file through the virus-scanning upload service and then confirms the file name.</li>
+    <li>The file is <strong>streamed and validated row by row</strong> in the background, while a loading page polls for progress. The validation reuses the same rules as the forms on the screens. NINOs are upper-cased with whitespace removed, and country names are mapped to country codes.</li>
+    <li>If rows fail:
+      <ul>
+        <li>25 errors or fewer (configurable): an error summary is shown</li>
+        <li>more than 25: a "too many errors" page is shown</li>
+        <li>in both cases the user can <strong>download the original file with an extra error column</strong></li>
+      </ul>
+    </li>
+    <li>If every row passes, the transactions are submitted to the SIPP backend for that asset type, with file-upload audit context. A request over <strong>500 KB</strong> is refused before it is sent, and the user sees a "files exceed limit" page.</li>
+    <li>An uploaded file can later be <strong>removed</strong>. This deletes that asset type's data upstream.</li>
+    <li>Submitted data for each asset type can be <strong>downloaded as CSV</strong>, for any form bundle number or tax-year-and-version pair.</li>
+  </ol>
+  <p><strong>Storage and data protection</strong></p>
+  <ul>
+    <li>Upload metadata and validation state are kept per user, scheme and asset type in Mongo, and expire after 1 hour.</li>
+    <li>Validated rows are kept for a short time in the <strong>object store</strong> for <strong>1 day</strong>. Access to the object store uses an internal-auth token.</li>
+    <li>The journey store, upload metadata and stored rows are AES-GCM encrypted when <code>mongodb.encryption.enabled</code> is on.</li>
+  </ul>
+  <p><strong>Auditing:</strong> a file-upload audit event is raised for success, for validation errors, and for a size-limit breach.</p>
+  <hr />
+  <h2 id="pension-scheme-return-sipp-backend">pension-scheme-return-sipp (backend)</h2>
+  <p>Source: <a href="https://github.com/arturopala/pension-scheme-return-sipp/blob/add-service-docs/service.md">pension-scheme-return-sipp/service.md</a></p>
+  <p><strong>No direct file upload.</strong> The backend receives the <em>results</em> of the frontend's CSV uploads, as JSON lists of transactions for one asset class at a time.</p>
+  <p><strong>How uploaded data is applied</strong></p>
+  <ul>
+    <li>Each call carries the <strong>complete</strong> list of transactions for one asset class, across all members. The backend fetches the current return from ETMP, merges the list in, and writes the whole return back as <em>compiled</em>.</li>
+    <li><strong>The merge replaces; it does not append.</strong> Members are matched exactly on first name + last name + date of birth + NINO:
+      <ul>
+        <li>A member who already has transactions for this asset class has them replaced.</li>
+        <li>A member who is in the return but missing from the upload loses their transactions for this asset class.</li>
+        <li>New members are added with status <em>New</em>.</li>
+        <li>A member left with no transactions in any asset class is soft-deleted (<em>Deleted</em>).</li>
+      </ul>
+    </li>
+    <li>An empty upload clears the asset class. The declaration "did any member hold X?" is set to Yes or No to match.</li>
+    <li>"Delete all assets of one class" is how a removed file is handled on the backend.</li>
+  </ul>
+  <p><strong>Limits and checks</strong></p>
+  <ul>
+    <li>Incoming JSON is checked for structure only.</li>
+    <li>The outbound payload is checked against the API 1997 JSON schema and a <strong>500 KB</strong> size limit before it is sent to ETMP.</li>
+  </ul>
+  <p><strong>Auditing:</strong> uploads that exceed the size limit are audited as <code>PensionSchemeReturnFileUpload</code>. Every return write is audited as <code>PensionSchemeReturnPost</code>, with the full payload.</p>
+  <p><strong>Warning:</strong> full return payloads, including member NINOs, names and dates of birth that came from uploaded files, are written to INFO logs.</p>
+  <hr />
+  <h2 id="pension-scheme-accounting-for-tax-frontend">pension-scheme-accounting-for-tax-frontend</h2>
+  <p>Source: <a href="https://github.com/arturopala/pension-scheme-accounting-for-tax-frontend/blob/add-service-docs/service.md">pension-scheme-accounting-for-tax-frontend/service.md</a>, with headers and limits taken from <code>conf/application.conf</code>.</p>
+  <p><strong>Purpose of the upload:</strong> a quicker way to add member-level charges to a quarterly Accounting for Tax (AFT) return. For each charge the user chooses whether to add members by hand or upload a file. Uploading a file <strong>overwrites all the data</strong> already added for that charge in that quarter.</p>
+  <p><strong>What is uploaded</strong></p>
+  <p>One CSV file per charge, filled in from a downloadable template and instructions. Charges D and E come in <em>remedy</em> (McCloud / public service pensions remedy) and <em>non-remedy</em> variants. Each row is one member:</p>
+  <table>
+    <thead><tr><th>Charge</th><th>Columns</th></tr></thead>
+    <tbody>
+      <tr><td>E: annual allowance</td><td>First name, last name, NINO, tax year the charge relates to, charge amount (£), date notice to pay was received, payment type mandatory (YES/NO)</td></tr>
+      <tr><td>D: lifetime allowance</td><td>First name, last name, NINO, date of the benefit crystallisation event, tax due at 25% (£), tax due at 55% (£)</td></tr>
+      <tr><td>G: overseas transfer</td><td>First name, last name, NINO, date of birth, QROPS reference number, transfer date, amount transferred (£), tax due (£)</td></tr>
+      <tr><td>D and E, remedy variant</td><td>The non-remedy columns, plus: charge in addition to a previously reported charge (YES/NO), previously paid by another scheme (YES/NO), then up to 5 groups of PSTR, date reported and paid, and amount reported (£)</td></tr>
+    </tbody>
+  </table>
+  <p><strong>File rules</strong></p>
+  <ul>
+    <li>At least 1 byte and at most <strong>2 MB</strong>. Upscan checks the type and size.</li>
+    <li>The header row must match the expected header exactly (case ignored). Otherwise the user sees a "header invalid or file is empty" page.</li>
+  </ul>
+  <p><strong>Flow</strong></p>
+  <ol>
+    <li>The user downloads the CSV template and instructions for the charge.</li>
+    <li>The user uploads the file through Upscan. Upscan calls back to this frontend (<code>/fileupload/upscan-callback</code>), and the frontend records the status in the AFT backend.</li>
+    <li>The frontend downloads the scanned file and checks every cell with the same rules as the on-screen forms. This runs in the background while a "processing" page polls for the outcome.</li>
+    <li>The result is one of:
+      <ul>
+        <li>10 errors or fewer: errors listed by cell (e.g. <code>C3</code>)</li>
+        <li>more than 10: a summary of the errors</li>
+        <li>success: the file replaces the whole charge, and the return is compiled</li>
+      </ul>
+    </li>
+  </ol>
+  <p><strong>Validation:</strong> names, NINO, dates and date ranges, tax year, amounts to 2 decimal places, QROPS reference, PSTR and YES/NO answers, all with the same form rules as manual entry.</p>
+  <p><strong>Auditing:</strong> audit events are raised for an upload initiation failure, the upload result, the file download and the validation outcome.</p>
+  <hr />
+  <h2 id="pension-scheme-accounting-for-tax-backend">pension-scheme-accounting-for-tax (backend)</h2>
+  <p>Source: <a href="https://github.com/hmrc/pension-scheme-accounting-for-tax">pension-scheme-accounting-for-tax</a> code (<code>FileUploadCacheController</code>, <code>FileUploadOutcomeController</code> and their repositories). This repository has no <code>service.md</code>.</p>
+  <p><strong>No direct file upload.</strong> The backend never sees the file. It supports the frontend's upload journey with two short-lived caches in Mongo:</p>
+  <ul>
+    <li><strong>Upload reference cache</strong> (<code>/cache/fileUpload</code>, <code>/cache/fileUploadResult</code>):
+      <ul>
+        <li>Keeps the Upscan reference and status per upload ID: in progress, then ready (with download URL, file name, MIME type and size) or failed.</li>
+        <li>The status is encrypted with the upload reference.</li>
+        <li>Records expire after <strong>7 days</strong>.</li>
+        <li>The result-registration endpoint has no authentication. The frontend calls it when Upscan calls back.</li>
+      </ul>
+    </li>
+    <li><strong>Upload outcome cache</strong> (<code>/file-upload-outcome</code>): keeps the result of parsing and validation per user so that the frontend can show it. Records expire after <strong>15 minutes</strong>.</li>
+  </ul>
+  <p>Parsed charges reach the backend as ordinary journey answers. From there they are compiled into the AFT return and filed in the same way as charges entered by hand.</p>
+  <hr />
+  <h2 id="pension-scheme-event-reporting-frontend">pension-scheme-event-reporting-frontend</h2>
+  <p>Source: <a href="https://github.com/arturopala/pension-scheme-event-reporting-frontend/blob/add-service-docs/service.md">pension-scheme-event-reporting-frontend/service.md</a>, with headers and limits taken from <code>conf/application.conf</code>.</p>
+  <p><strong>Purpose of the upload:</strong> a quicker way to fill in the member-level events of the annual Event Report.</p>
+  <p><strong>What is uploaded</strong></p>
+  <p>One CSV file per event type, filled in from a downloadable template and instructions. Each row is one member, or for event 1 one member or employer:</p>
+  <table>
+    <thead><tr><th>Event</th><th>Columns</th></tr></thead>
+    <tbody>
+      <tr><td>1: unauthorised payments</td><td>Member or employer. For a member: name, NINO, and whether there is a signed mandate, the payment is over 25% of the fund, and the scheme pays the surcharge. For an employer: company name, company number and address. For both: nature of the payment, with a detail column for each kind (benefit, court, early, error, loans, other, overpayment, refund, residential property address, tangible, transfer), then total value (£) and payment date. 26 columns.</td></tr>
+      <tr><td>6: benefit crystallisation (lifetime allowance protection)</td><td>Name, NINO, type of protection, protection reference, total amount crystallised (£), date of crystallisation</td></tr>
+      <tr><td>22: annual allowance exceeded</td><td>Name, NINO, tax year the allowance was exceeded, total pension input amounts (£)</td></tr>
+      <tr><td>23: money purchase pension savings statement</td><td>Name, NINO, tax year of the statement, total money purchase pension input amounts (£)</td></tr>
+      <tr><td>24: relevant benefit crystallisation event</td><td>Name, NINO, date, type and total (£) of the event, protections or enhancements relied on and their references, lump sum allowance questions (YES/NO), whether the excess was taxed at marginal rate, and the employer PAYE reference</td></tr>
+    </tbody>
+  </table>
+  <p><strong>File rules:</strong> at least 1 byte and at most <strong>4 MB</strong> by default. The service shows clear messages when Upscan reports a file as too large, empty, the wrong format, quarantined, or failing for an unknown reason.</p>
+  <p><strong>Flow</strong></p>
+  <ol>
+    <li>The user downloads the template and instructions for the event.</li>
+    <li>The user uploads the file through Upscan. Upscan calls back to the <strong>event-reporting backend</strong> (<code>/file-upload-response/save</code>).</li>
+    <li>After the user confirms the file, the frontend downloads and parses it in the background. It checks the header row against the template header and checks every row with the same rules as the manual journey.</li>
+    <li>A "processing" page polls for the outcome, which is one of:
+      <ul>
+        <li>success: the file's contents replace that event's answers and are compiled</li>
+        <li>10 errors or fewer: errors listed by cell</li>
+        <li>more than 10: a summary of the kinds of error</li>
+        <li>"invalid header or empty file"</li>
+        <li>"problem with the service"</li>
+      </ul>
+    </li>
+  </ol>
+  <p><strong>Auditing:</strong> audit events are raised for upload initiation, the upload outcome, the file download and the CSV validation results.</p>
+  <hr />
+  <h2 id="pension-scheme-event-reporting-backend">pension-scheme-event-reporting (backend)</h2>
+  <p>Source: <a href="https://github.com/arturopala/pension-scheme-event-reporting/blob/add-service-docs/service.md">pension-scheme-event-reporting/service.md</a></p>
+  <p><strong>No direct file upload.</strong> The backend never downloads the file. It supports the frontend's upload journey:</p>
+  <ul>
+    <li>It <strong>receives the Upscan callback</strong> without authentication, and stores the notification by upload reference for <strong>15 minutes</strong>. The frontend polls it by reference.</li>
+    <li>It stores the outcome of parsing and validating each user's uploaded file for <strong>15 minutes</strong>, so that the frontend can show the results.</li>
+    <li>Upload notifications and parsing outcomes are stored <strong>unencrypted</strong>, unlike the answer caches.</li>
+  </ul>
+  <p>Parsed events reach the backend as ordinary draft answers. They are then compiled and submitted to ETMP in the same way as events entered by hand. Inbound data is checked for structure only. Formats are enforced by the outbound JSON schemas and by ETMP.</p>
+  <hr />
+  <h2 id="ras-frontend">ras-frontend</h2>
+  <p>Source: <a href="https://github.com/arturopala/ras-frontend/blob/add-service-docs/service.md">ras-frontend/service.md</a></p>
+  <p><strong>Purpose of the upload:</strong> a <strong>bulk lookup</strong> of the Relief at Source residency status of many scheme members at once (Scotland, Wales, or rest of UK), as an alternative to looking them up one at a time.</p>
+  <p><strong>What is uploaded:</strong> one CSV of members, up to <strong>2 MB</strong>. Each row has NINO, first name, last name and date of birth. Empty files are not allowed.</p>
+  <p><strong>Flow</strong></p>
+  <ol>
+    <li>The landing page shows the state of any earlier upload: no file, in progress, results ready, processing failed, or timed out.</li>
+    <li><strong>One file at a time.</strong> A new upload is blocked while an earlier file is still processing (within 24 hours of upload) or while its results are waiting to be downloaded.</li>
+    <li>The file goes straight to Upscan. After a successful upload the frontend asks <code>ras-api</code> to open a <em>file session</em> for the user. Upscan calls <code>ras-api</code> back, and <code>ras-api</code> processes the file.</li>
+    <li>Processing counts as <strong>failed</strong> if the file is not in a ready state. It counts as <strong>timed out</strong> if no results exist 24 hours after upload.</li>
+    <li>When results are ready, the user downloads a results CSV named after the original file. It is streamed from <code>ras-api</code>, and then both the results file and the file session are deleted. The results page shows an expiry time 3 days after the results were created.</li>
+  </ol>
+  <p><strong>Storage:</strong> the pending upload reference and the last upload error are kept in the per-session journey cache, which expires after 1 hour.</p>
+  <hr />
+  <h2 id="ras-api">ras-api</h2>
+  <p>Source: <a href="https://github.com/arturopala/ras-api/blob/add-service-docs/service.md">ras-api/service.md</a></p>
+  <p><strong>The only backend that processes uploaded files itself.</strong></p>
+  <p><strong>How the file is processed</strong></p>
+  <ul>
+    <li>Upscan calls back (<code>/ras-api/file-processing/status</code>, with no authentication) when the file is ready or has failed. A failure is recorded against the user's file session.</li>
+    <li>When the file is ready, it is downloaded and read line by line. Each row (NINO, first name, last name, date of birth) is validated with the same rules as the API, except that four date formats are accepted. Names and the NINO are upper-cased, and the NINO is padded to 9 characters.</li>
+    <li>Each valid row is looked up in HMRC's residency-status system. The results CSV repeats each input row and adds one or two tax-year status columns, depending on the time of year.</li>
+    <li>Instead of a status, a row can show a validation error (e.g. <code>nino-INVALID_FORMAT</code>) or a business failure (<code>cannot_provide_status</code>, <code>problem-getting-status</code>).</li>
+    <li>When a feature toggle is on, lookups can be retried automatically with a delay. "Not matched", "deceased" and "do not reprocess" outcomes are never retried.</li>
+  </ul>
+  <p><strong>Storage</strong></p>
+  <ul>
+    <li><strong>File sessions</strong> (one per pension scheme organisation) hold the upload reference, its status, the results-file metadata and the upload time. They expire after <strong>4 days</strong>.</li>
+    <li><strong>Results files</strong> are stored in Mongo GridFS with a TTL. <code>results.expiry.time</code> is 3600 seconds (1 hour) in the repository's <code>application.conf</code>, but <code>ras-frontend</code> tells users results are kept for 3 days, so production must set it differently.</li>
+    <li>Deleting a file also removes its chunks. A start-up job can clean up orphaned chunks.</li>
+    <li>Nothing is encrypted at the application level.</li>
+  </ul>
+  <p><strong>Auditing:</strong> every bulk lookup is audited with the NINO, user ID, statuses and reason. File deletions are audited. Audit events contain NINOs, but logs refer to users by organisation ID only.</p>
+  <hr />
+  <h2 id="ras-stubs">ras-stubs</h2>
+  <p>Source: <a href="https://github.com/hmrc/ras-stubs">ras-stubs</a> code (<code>conf/app.routes</code>). This repository has no <code>service.md</code>.</p>
+  <p><strong>No file upload.</strong> It is a test stub of the residency-status system of record. It provides <code>POST /individuals/residency-status/</code> and an audit endpoint, which <code>ras-api</code> calls for each row of a bulk file and for single lookups. It does not stub Upscan.</p>
+  <hr />
+  <h2 id="no-file-upload">Services without file upload</h2>
+  <p>These services have no file upload journey and no Upscan integration. Nothing in their <code>service.md</code> refers to uploads, and their code has no references to Upscan or file upload.</p>
+  <table>
+    <thead><tr><th>Service</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/arturopala/manage-pensions-frontend/blob/add-service-docs/service.md"><code>manage-pensions-frontend</code></a></td><td>Signed-in dashboard where administrators and practitioners find their schemes and manage who can act on them</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pension-administrator/blob/add-service-docs/service.md"><code>pension-administrator</code></a></td><td>Backend for registering as a pension scheme administrator, keeping details up to date, managing co-administrators and practitioners, and deregistering</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pension-administrator-frontend/blob/add-service-docs/service.md"><code>pension-administrator-frontend</code></a></td><td>Web journeys for registering as a pension scheme administrator, keeping those details up to date and deregistering</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pension-practitioner/blob/add-service-docs/service.md"><code>pension-practitioner</code></a></td><td>Backend for registering and subscribing as a pension scheme practitioner, and being authorised on or removed from schemes</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pension-practitioner-frontend/blob/add-service-docs/service.md"><code>pension-practitioner-frontend</code></a></td><td>Web journey for registering as a practitioner, keeping contact details up to date and deregistering</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pensions-scheme/blob/add-service-docs/service.md"><code>pensions-scheme</code></a></td><td>Backend that validates, submits and caches scheme registrations and variations</td></tr>
+      <tr><td><a href="https://github.com/arturopala/pensions-scheme-frontend/blob/add-service-docs/service.md"><code>pensions-scheme-frontend</code></a></td><td>Web journey for registering new schemes and changing existing schemes' details</td></tr>
+      <tr><td><a href="https://github.com/arturopala/inheritance-tax-on-pensions/blob/add-service-docs/service.md"><code>inheritance-tax-on-pensions</code></a></td><td>Backend for drafting, submitting and amending inheritance tax due on a deceased member's unused pension funds</td></tr>
+      <tr><td><a href="https://github.com/arturopala/inheritance-tax-on-pensions-frontend/blob/add-service-docs/service.md"><code>inheritance-tax-on-pensions-frontend</code></a></td><td>Web journey for reporting inheritance tax on pensions. All answers are entered on screen.</td></tr>
+    </tbody>
+  </table>
+  <hr />
+  <h2 id="comparison">Comparison</h2>
+  <table>
+    <thead><tr><th>Aspect</th><th>Standard PSR</th><th>SIPP PSR</th><th>Accounting for Tax</th><th>Event Reporting</th><th>Relief at Source</th></tr></thead>
+    <tbody>
+      <tr><td>Role of upload</td><td>Optional alternative to entering members by hand</td><td>Main way to enter asset data</td><td>Optional alternative, per charge</td><td>Optional alternative, per event</td><td>Bulk lookup (alternative to single lookups)</td></tr>
+      <tr><td>Number of files</td><td>1</td><td>Up to 6 (one per asset type)</td><td>1 per charge (D, E, G)</td><td>1 per event (1, 6, 22, 23, 24)</td><td>1 at a time per organisation</td></tr>
+      <tr><td>Data content</td><td>Member identity only</td><td>Member identity + asset transaction details</td><td>Member identity + charge details (+ remedy details)</td><td>Member (or employer) identity + event details</td><td>Member identity only (NINO, name, date of birth)</td></tr>
+      <tr><td>Size or row limit</td><td>300 members</td><td>10 MB file, 500 KB payload</td><td>2 MB</td><td>4 MB</td><td>2 MB</td></tr>
+      <tr><td>Upscan callback goes to</td><td>Frontend</td><td>Frontend</td><td>Frontend, which passes the status to the backend</td><td>Backend</td><td>Backend (<code>ras-api</code>)</td></tr>
+      <tr><td>Who parses the file</td><td>Frontend</td><td>Frontend (streamed, row by row)</td><td>Frontend (background)</td><td>Frontend (background)</td><td>Backend (<code>ras-api</code>)</td></tr>
+      <tr><td>Error feedback</td><td>Cell-level error summary</td><td>Error summary (≤25) or "too many errors", plus downloadable file with an error column</td><td>By cell (≤10) or summary of errors</td><td>By cell (≤10) or summary of kinds of error</td><td>Errors written per row in the results CSV</td></tr>
+      <tr><td>Effect of a successful upload</td><td>Members added to the session answers</td><td>Replaces that asset class upstream</td><td>Replaces the whole charge for the quarter</td><td>Replaces that event's answers</td><td>Produces a results CSV to download</td></tr>
+      <tr><td>Upload state kept for</td><td>10 minutes (Mongo)</td><td>1 hour (Mongo) + 1 day (object store)</td><td>7 days (status), 15 minutes (outcome)</td><td>15 minutes (status and outcome)</td><td>4 days (file session), results until downloaded or expired</td></tr>
+      <tr><td>Download back</td><td>Template only</td><td>Template + submitted data as CSV + original file with errors</td><td>Template + instructions</td><td>Template + instructions</td><td>Results CSV</td></tr>
+    </tbody>
+  </table>
+</article>
